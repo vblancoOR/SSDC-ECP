@@ -1,0 +1,48 @@
+#!/bin/zsh
+# Reproduces the experiments of the paper.  Usage, from this folder:
+#   ./run.sh check          checks packages, licenses and data, and solves 6 small instances (about one minute)
+#   ./run.sh benchmark      compact formulation and reference values, 168 instances (about 1.5 days)
+#   ./run.sh decomposition  decomposition (Gurobi masters, Mosek subproblems) and reference values, 168 instances (minutes)
+#   ./run.sh case_study     full-year case study (results/case_study_year.csv)
+#   ./run.sh held_out       held-out test with the response time until arrival (results/held_out_test.csv)
+#   ./run.sh figures        figures, per-instance table and summary from results/, written to output/
+# All runs are resumable or quick to repeat.  Results are written to results/.
+cd "${0:A:h}"
+set -e
+STAY_AWAKE=(); command -v caffeinate >/dev/null && STAY_AWAKE=(caffeinate -i)
+check() {
+python3 - <<'PY'
+import importlib.util, sys, os
+print('Python',sys.version.split()[0])
+miss=[m for m in ("numpy","pandas","scipy","networkx","matplotlib","mosek","gurobipy") if importlib.util.find_spec(m) is None]
+if miss: sys.exit("Missing Python packages: "+" ".join(miss)+"\nInstall them with: python3 -m pip install -r requirements.txt")
+if not os.path.exists("data/nyc_ems_incidents_2024_2025.csv.gz"): sys.exit("Missing data/nyc_ems_incidents_2024_2025.csv.gz")
+import mosek, gurobipy as gp
+try:
+    with mosek.Env() as e, e.Task() as t: t.optimize()
+except mosek.Error as e: sys.exit("Mosek license problem: "+str(e))
+try:
+    m=gp.Model(); x=m.addVars(3000,vtype="B"); m.addConstr(x.sum()<=5); m.Params.OutputFlag=0; m.optimize()
+except gp.GurobiError as e: sys.exit("Gurobi license problem (the size-limited pip license is not enough): "+str(e))
+print("Packages, data, Mosek and Gurobi licenses: ok")
+PY
+}
+case "$1" in
+  check)
+    check; mkdir -p output/check
+    (cd src && python3 -W ignore run_gurobi.py --windows wkday_night --boroughs QUEENS --out ../output/check/d.jsonl --merged ../output/check/m.jsonl)
+    rm -rf output/check; echo "Check finished";;
+  benchmark)
+    check; (cd src && $STAY_AWAKE python3 -W ignore run_benchmark.py "${@:2}") 2>&1 | tee -a results/benchmark_first_run.log;;
+  decomposition)
+    check; (cd src && $STAY_AWAKE python3 -W ignore run_gurobi.py "${@:2}") 2>&1 | tee -a results/benchmark_decomposition.log;;
+  case_study)
+    (cd src && python3 -W ignore case_study_year.py);;
+  held_out)
+    (cd src && python3 -W ignore held_out_test.py);;
+  figures)
+    mkdir -p output
+    (cd src && python3 make_boxplots_table.py ../results/benchmark.jsonl ../output && python3 make_figures.py new ../output ../results/benchmark.jsonl) | tee output/summary.txt
+    echo "Figures, table and summary written to output/";;
+  *) sed -n 2,9p "$0";;
+esac

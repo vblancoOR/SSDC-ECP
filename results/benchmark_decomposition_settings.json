@@ -1,0 +1,1 @@
+{"started": "2026-12-21 17:24:16", "args": {"limit": 3600, "src": "results.jsonl", "out": "results_gurobi_mosek.jsonl", "merged": "results_merged.jsonl", "threads": 0, "windows": null, "boroughs": null, "profiles": null}, "machine": "Apple M1 Max", "cores": 10, "python": "3.13.9", "gurobi": "13.0.3", "mosek": "11.0.29", "scipy": "1.15.1", "numpy": "2.2.2"}

@@ -1,0 +1,10 @@
+cut short by sleep: 0
+compact unsolved 21 of 167 12.6 % by window {'Week': 21} by borough {'BROOKLYN': 6, 'MANHATTAN': 5, 'BRONX': 5, 'QUEENS': 5} gap {'BRONX': 63.4, 'BROOKLYN': 64.9, 'MANHATTAN': 61.1, 'QUEENS': 56.9} range 23.7 87.4
+decomposition max 4.494669666048139 median 0.2552308749873191 compact median 104.43770170793869 faster in 167 cuts med/max 22.0 301
+3days max B/C {'B_time': 1.5, 'tc': 2976.7} week median B/C {'B_time': 2.2, 'tc': 3600.0}
+dev unsolved range 22.962469071866995 85.55819955197961 dev solved range -1.0033583416809566 1.6773095348625634e-06
+dev week by profile {'BAL': 71.6, 'COV': 69.3, 'HARD': 85.6, 'REL': 23.0, 'TAIL+': 73.3, 'TIGHT+': 60.9}
+agreement 0.01003358329774583 1.868246557437672e-09 C 1.0146543157607073e-05
+master share 0.05529876086812455
+{'BRONX': -52.7, 'BROOKLYN': -53.6, 'MANHATTAN': -56.2, 'QUEENS': -54.1} {'BAL': -77.7, 'COV': -45.4, 'HARD': -65.3, 'REL': -45.4, 'TAIL+': -45.8, 'TIGHT+': -45.4}
+medians [np.float64(76.0), np.float64(15.8)] cvar medians [np.float64(82.2), np.float64(22.4)] cvar red [54.4 60.  67.8]

@@ -1,0 +1,331 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm,booktabs,longtable,graphicx,placeins,xcolor}
+\usepackage[hidelinks]{hyperref}
+\def\A{\mathcal{A}}\def\RR{\mathcal{R}}
+\newcommand{\VB}[1]{#1}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}\renewcommand{\thetable}{\thesection.\arabic{table}}
+\makeatletter\@addtoreset{figure}{section}\@addtoreset{table}{section}\makeatother
+\title{Online supplement to\\``Multi-Regime Service System Design under Congestion and Robustness: An Exponential Cone Optimization Approach''}
+\author{V\'ictor Blanco \and Miguel Mart\'inez-Ant\'on \and Justo Puerto}
+\date{}
+\begin{document}
+\maketitle
+This supplement contains the additional results of the computational experiments and of the case study of the paper. The code, the data and the raw results that produce them are available in the same repository (see \texttt{README.md}).
+
+\section{Computational Performance. Additional Plots}
+\label{app:pp_borough}
+ \begin{figure}[h]
+  \centering
+ {\includegraphics[width=0.4\textwidth]{../figures/perf_manhattan.pdf}~\includegraphics[width=0.4\textwidth]{../figures/perf_zoom_manhattan.pdf}}
+\caption{Performance Profile of \VB{Computing} Time for Manhattan in our experiments (left) and zoomed to those solved in less than $10$ seconds (right).\label{fig:pp_manhattan}}
+\end{figure}
+
+ \begin{figure}[h!]
+  \centering
+ {\includegraphics[width=0.4\textwidth]{../figures/perf_brooklyn.pdf}~\includegraphics[width=0.4\textwidth]{../figures/perf_zoom_brooklyn.pdf}}
+\caption{Performance Profile of \VB{Computing} Time for Brooklyn in our experiments (left) and zoomed to those solved in less than $10$ seconds (right).\label{fig:pp_brooklyn}}
+\end{figure}
+
+ \begin{figure}
+  \centering
+ {\includegraphics[width=0.4\textwidth]{../figures/perf_bronx.pdf}~\includegraphics[width=0.4\textwidth]{../figures/perf_zoom_bronx.pdf}}
+\caption{Performance Profile of \VB{Computing} Time for Bronx in our experiments (left) and zoomed to those solved in less than $10$ seconds (right).\label{fig:pp_bronx}}
+\end{figure}
+
+ \begin{figure}
+  \centering
+ {\includegraphics[width=0.4\textwidth]{../figures/perf_queens.pdf}~\includegraphics[width=0.4\textwidth]{../figures/perf_zoom_queens.pdf}}
+\caption{Performance Profile of \VB{Computing} Time for Queens in our experiments (left) and zoomed to those solved in less than $10$ seconds (right).\label{fig:pp_queens}}
+\end{figure}
+
+ \begin{figure}
+ \centering
+ {\includegraphics[width=0.7\textwidth]{../figures/boxplot_time_by_profile_manhattan.pdf}}
+\caption{Boxplots of \VB{computing} time by profile for Manhattan. For each profile, the distribution of \VB{computing} times is shown for the \textbf{compact} and \textbf{decomposition} approaches\VB{, in logarithmic scale}.\label{fig:bp_manhattan}}
+\end{figure}
+
+ \begin{figure}
+  \centering
+ {\includegraphics[width=0.7\textwidth]{../figures/boxplot_time_by_profile_brooklyn.pdf}}
+\caption{Boxplots of \VB{computing} time by profile for Brooklyn. For each profile, the distribution of \VB{computing} times is shown for the \textbf{compact} and \textbf{decomposition} approaches\VB{, in logarithmic scale}.\label{fig:bp_brooklyn}}
+\end{figure}
+
+ \begin{figure}
+  \centering
+ {\includegraphics[width=0.7\textwidth]{../figures/boxplot_time_by_profile_bronx.pdf}}
+\caption{Boxplots of \VB{computing} time by profile for Bronx. For each profile, the distribution of \VB{computing} times is shown for the \textbf{compact} and \textbf{decomposition} approaches\VB{, in logarithmic scale}.\label{fig:bp_bronx}}
+\end{figure}
+
+ \begin{figure}
+  \centering
+ {\includegraphics[width=0.7\textwidth]{../figures/boxplot_time_by_profile_queens.pdf}}
+\caption{Boxplots of \VB{computing} time by profile for Queens. For each profile, the distribution of \VB{computing} times is shown for the \textbf{compact} and \textbf{decomposition} approaches\VB{, in logarithmic scale}.\label{fig:bp_queens}}
+\end{figure}
+
+
+
+\FloatBarrier
+\section{Computational Performance. Results by Instance}
+\label{app:instances}
+Table~\ref{tab:instances} reports, for each instance, the number of demand points $|\A|$ and of conflicts $|\mathcal E|$, the best objective value (UB) and lower bound (LB) of each method, the final gap of the compact formulation, the computing times in seconds, and the number of iterations of the decomposition, i.e., of subproblems solved. TL means that the time limit of one hour was reached. The objective value includes the constant $\sum_r\Lambda_r$.
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{lllrr|rrrr|rrrr}
+\caption{Results by instance. \label{tab:instances}}\\
+\toprule
+&&&&& \multicolumn{4}{c|}{Compact} & \multicolumn{4}{c}{Decomposition}\\
+Borough & Scen. & Profile & $|\A|$ & $|\mathcal E|$ & UB & LB & Gap (\%) & Time & UB & LB & Time & Iter.\\
+\midrule\endfirsthead
+\toprule
+&&&&& \multicolumn{4}{c|}{Compact} & \multicolumn{4}{c}{Decomposition}\\
+Borough & Scen. & Profile & $|\A|$ & $|\mathcal E|$ & UB & LB & Gap (\%) & Time & UB & LB & Time & Iter.\\
+\midrule\endhead
+\bottomrule\endfoot
+Bronx & \textsc{night} & BAL & 110 & 3 & 1.553 & 1.553 & 0.0 & 3.6 & 1.553 & 1.553 & 0.2 & 4 \\
+Bronx & \textsc{night} & HARD & 110 & 3 & 1.479 & 1.476 & 0.2 & 16.1 & 1.479 & 1.476 & 0.2 & 9 \\
+Bronx & \textsc{night} & COV & 110 & 3 & 1.481 & 1.476 & 0.3 & 11.5 & 1.487 & 1.476 & $<0.1$ & 4 \\
+Bronx & \textsc{night} & REL & 110 & 3 & 1.476 & 1.476 & 0.0 & 9.5 & 1.478 & 1.476 & 0.1 & 4 \\
+Bronx & \textsc{night} & TAIL+ & 110 & 3 & 1.488 & 1.476 & 0.8 & 12.7 & 1.488 & 1.476 & 0.2 & 10 \\
+Bronx & \textsc{night} & TIGHT+ & 110 & 3 & 1.478 & 1.476 & 0.1 & 9.4 & 1.484 & 1.476 & $<0.1$ & 6 \\
+\addlinespace[2pt]
+Bronx & \textsc{peak} & BAL & 178 & 10 & \multicolumn{8}{c}{infeasible} \\
+Bronx & \textsc{peak} & HARD & 178 & 10 & 1.675 & 1.675 & 0.0 & 41.2 & 1.675 & 1.675 & $<0.1$ & 10 \\
+Bronx & \textsc{peak} & COV & 178 & 10 & 1.572 & 1.569 & 0.2 & 29.3 & 1.585 & 1.569 & $<0.1$ & 9 \\
+Bronx & \textsc{peak} & REL & 178 & 10 & 1.578 & 1.569 & 0.5 & 36.9 & 1.578 & 1.569 & $<0.1$ & 7 \\
+Bronx & \textsc{peak} & TAIL+ & 178 & 10 & 1.574 & 1.569 & 0.3 & 39.2 & 1.580 & 1.569 & 0.2 & 16 \\
+Bronx & \textsc{peak} & TIGHT+ & 178 & 10 & 1.569 & 1.569 & 0.0 & 40.8 & 1.581 & 1.569 & 0.2 & 10 \\
+\addlinespace[2pt]
+Bronx & \textsc{D1} & BAL & 243 & 6 & 2.675 & 2.675 & 0.0 & 13.7 & 2.675 & 2.675 & 0.1 & 9 \\
+Bronx & \textsc{D1} & HARD & 243 & 6 & 1.806 & 1.806 & 0.0 & 57.1 & 1.806 & 1.806 & 0.3 & 22 \\
+Bronx & \textsc{D1} & COV & 243 & 6 & 1.492 & 1.491 & 0.1 & 131.6 & 1.499 & 1.491 & 0.5 & 24 \\
+Bronx & \textsc{D1} & REL & 243 & 6 & 1.492 & 1.491 & 0.0 & 138.9 & 1.499 & 1.491 & 0.3 & 23 \\
+Bronx & \textsc{D1} & TAIL+ & 243 & 6 & 1.503 & 1.491 & 0.8 & 128.5 & 1.503 & 1.491 & 0.3 & 35 \\
+Bronx & \textsc{D1} & TIGHT+ & 243 & 6 & 1.491 & 1.491 & 0.0 & 62.8 & 1.499 & 1.491 & 0.2 & 25 \\
+\addlinespace[2pt]
+Bronx & \textsc{D2} & BAL & 236 & 6 & 2.329 & 2.329 & 0.0 & 14.9 & 2.329 & 2.329 & 0.1 & 7 \\
+Bronx & \textsc{D2} & HARD & 236 & 6 & 1.572 & 1.572 & 0.0 & 67.1 & 1.572 & 1.572 & 0.2 & 19 \\
+Bronx & \textsc{D2} & COV & 236 & 6 & 1.485 & 1.485 & 0.0 & 89.8 & 1.495 & 1.485 & 0.2 & 18 \\
+Bronx & \textsc{D2} & REL & 236 & 6 & 1.486 & 1.485 & 0.1 & 70.7 & 1.486 & 1.485 & 0.3 & 18 \\
+Bronx & \textsc{D2} & TAIL+ & 236 & 6 & 1.485 & 1.485 & 0.0 & 101.9 & 1.495 & 1.485 & 0.5 & 27 \\
+Bronx & \textsc{D2} & TIGHT+ & 236 & 6 & 1.485 & 1.485 & 0.0 & 155.5 & 1.489 & 1.485 & 0.4 & 22 \\
+\addlinespace[2pt]
+Bronx & \textsc{D3} & BAL & 287 & 15 & 4.868 & 4.868 & 0.0 & 1.4 & 4.868 & 4.868 & $<0.1$ & 2 \\
+Bronx & \textsc{D3} & HARD & 287 & 15 & 1.592 & 1.592 & 0.0 & 122.1 & 1.592 & 1.592 & 0.2 & 17 \\
+Bronx & \textsc{D3} & COV & 287 & 15 & 1.536 & 1.521 & 1.0 & 227.6 & 1.536 & 1.521 & 0.1 & 14 \\
+Bronx & \textsc{D3} & REL & 287 & 15 & 1.521 & 1.521 & 0.0 & 258.2 & 1.529 & 1.521 & 0.3 & 12 \\
+Bronx & \textsc{D3} & TAIL+ & 287 & 15 & 1.532 & 1.521 & 0.7 & 179.8 & 1.532 & 1.521 & 0.4 & 25 \\
+Bronx & \textsc{D3} & TIGHT+ & 287 & 15 & 1.533 & 1.521 & 0.8 & 131.8 & 1.533 & 1.521 & 0.1 & 16 \\
+\addlinespace[2pt]
+Bronx & \textsc{3days} & BAL & 576 & 19 & 2.216 & 2.216 & 0.0 & 433.1 & 2.216 & 2.216 & 0.1 & 12 \\
+Bronx & \textsc{3days} & HARD & 576 & 19 & 1.594 & 1.579 & 0.9 & 2624.4 & 1.594 & 1.594 & 0.5 & 42 \\
+Bronx & \textsc{3days} & COV & 576 & 19 & 1.513 & 1.506 & 0.4 & 672.8 & 1.521 & 1.506 & 0.7 & 39 \\
+Bronx & \textsc{3days} & REL & 576 & 19 & 1.514 & 1.506 & 0.5 & 901.5 & 1.514 & 1.506 & 0.4 & 36 \\
+Bronx & \textsc{3days} & TAIL+ & 576 & 19 & 1.509 & 1.506 & 0.2 & 495.6 & 1.518 & 1.506 & 1.1 & 62 \\
+Bronx & \textsc{3days} & TIGHT+ & 576 & 19 & 1.506 & 1.506 & 0.0 & 431.2 & 1.518 & 1.506 & 0.6 & 45 \\
+\addlinespace[2pt]
+Bronx & \textsc{week} & BAL & 1781 & 73 & 5.095 & 1.862 & 63.5 & TL & 3.092 & 3.092 & 0.1 & 26 \\
+Bronx & \textsc{week} & HARD & 1781 & 73 & 6.094 & 1.498 & 75.4 & TL & 1.741 & 1.741 & 2.1 & 122 \\
+Bronx & \textsc{week} & COV & 1781 & 73 & 3.682 & 1.498 & 59.3 & TL & 1.510 & 1.498 & 2.0 & 130 \\
+Bronx & \textsc{week} & REL & 1781 & 73 & 1.498 & 1.498 & 0.0 & 3415.3 & 1.513 & 1.498 & 2.2 & 123 \\
+Bronx & \textsc{week} & TAIL+ & 1781 & 73 & 4.821 & 1.498 & 68.9 & TL & 1.510 & 1.498 & 2.7 & 189 \\
+Bronx & \textsc{week} & TIGHT+ & 1781 & 73 & 3.004 & 1.498 & 50.1 & TL & 1.512 & 1.498 & 2.6 & 140 \\
+\addlinespace[2pt]
+\midrule
+Brooklyn & \textsc{night} & BAL & 104 & 5 & 9.920 & 9.920 & 0.0 & 0.3 & 9.920 & 9.920 & $<0.1$ & 2 \\
+Brooklyn & \textsc{night} & HARD & 104 & 5 & 2.143 & 2.143 & 0.0 & 5.7 & 2.143 & 2.143 & $<0.1$ & 7 \\
+Brooklyn & \textsc{night} & COV & 104 & 5 & 1.467 & 1.467 & 0.0 & 9.6 & 1.468 & 1.467 & $<0.1$ & 9 \\
+Brooklyn & \textsc{night} & REL & 104 & 5 & 1.467 & 1.467 & 0.0 & 9.3 & 1.467 & 1.467 & $<0.1$ & 9 \\
+Brooklyn & \textsc{night} & TAIL+ & 104 & 5 & 1.467 & 1.467 & 0.0 & 9.7 & 1.476 & 1.467 & 0.1 & 12 \\
+Brooklyn & \textsc{night} & TIGHT+ & 104 & 5 & 1.473 & 1.467 & 0.4 & 0.9 & 1.473 & 1.467 & 0.2 & 9 \\
+\addlinespace[2pt]
+Brooklyn & \textsc{peak} & BAL & 195 & 5 & 2.293 & 2.293 & 0.0 & 9.4 & 2.293 & 2.293 & 0.1 & 6 \\
+Brooklyn & \textsc{peak} & HARD & 195 & 5 & 1.610 & 1.597 & 0.8 & 8.0 & 1.610 & 1.597 & 0.2 & 15 \\
+Brooklyn & \textsc{peak} & COV & 195 & 5 & 1.597 & 1.597 & 0.0 & 43.0 & 1.597 & 1.597 & 0.4 & 15 \\
+Brooklyn & \textsc{peak} & REL & 195 & 5 & 1.597 & 1.597 & 0.0 & 58.3 & 1.601 & 1.597 & 0.2 & 14 \\
+Brooklyn & \textsc{peak} & TAIL+ & 195 & 5 & 1.605 & 1.597 & 0.5 & 22.7 & 1.605 & 1.597 & $<0.1$ & 16 \\
+Brooklyn & \textsc{peak} & TIGHT+ & 195 & 5 & 1.597 & 1.597 & 0.0 & 40.7 & 1.597 & 1.597 & 0.1 & 15 \\
+\addlinespace[2pt]
+Brooklyn & \textsc{D1} & BAL & 321 & 9 & 2.263 & 2.263 & 0.0 & 52.3 & 2.263 & 2.263 & $<0.1$ & 10 \\
+Brooklyn & \textsc{D1} & HARD & 321 & 9 & 1.791 & 1.791 & 0.0 & 319.1 & 1.791 & 1.791 & 0.2 & 26 \\
+Brooklyn & \textsc{D1} & COV & 321 & 9 & 1.560 & 1.546 & 0.9 & 286.9 & 1.560 & 1.546 & 0.3 & 33 \\
+Brooklyn & \textsc{D1} & REL & 321 & 9 & 1.550 & 1.546 & 0.3 & 405.0 & 1.558 & 1.546 & 0.2 & 28 \\
+Brooklyn & \textsc{D1} & TAIL+ & 321 & 9 & 1.559 & 1.546 & 0.9 & 242.2 & 1.561 & 1.546 & 0.6 & 46 \\
+Brooklyn & \textsc{D1} & TIGHT+ & 321 & 9 & 1.546 & 1.546 & 0.0 & 161.1 & 1.553 & 1.546 & 0.6 & 36 \\
+\addlinespace[2pt]
+Brooklyn & \textsc{D2} & BAL & 299 & 11 & 2.699 & 2.699 & 0.0 & 38.4 & 2.699 & 2.699 & 0.1 & 6 \\
+Brooklyn & \textsc{D2} & HARD & 299 & 11 & 1.840 & 1.840 & 0.0 & 112.0 & 1.840 & 1.840 & 0.4 & 21 \\
+Brooklyn & \textsc{D2} & COV & 299 & 11 & 1.542 & 1.530 & 0.8 & 201.2 & 1.542 & 1.530 & 0.1 & 24 \\
+Brooklyn & \textsc{D2} & REL & 299 & 11 & 1.537 & 1.530 & 0.4 & 270.1 & 1.537 & 1.530 & 0.3 & 22 \\
+Brooklyn & \textsc{D2} & TAIL+ & 299 & 11 & 1.542 & 1.530 & 0.8 & 263.0 & 1.544 & 1.530 & 0.4 & 37 \\
+Brooklyn & \textsc{D2} & TIGHT+ & 299 & 11 & 1.530 & 1.530 & 0.0 & 136.5 & 1.537 & 1.530 & 0.2 & 26 \\
+\addlinespace[2pt]
+Brooklyn & \textsc{D3} & BAL & 316 & 8 & 2.230 & 2.230 & 0.0 & 40.2 & 2.230 & 2.230 & 0.2 & 9 \\
+Brooklyn & \textsc{D3} & HARD & 316 & 8 & 1.556 & 1.542 & 0.9 & 78.9 & 1.556 & 1.542 & 0.3 & 24 \\
+Brooklyn & \textsc{D3} & COV & 316 & 8 & 1.542 & 1.542 & 0.0 & 173.9 & 1.549 & 1.542 & 0.5 & 22 \\
+Brooklyn & \textsc{D3} & REL & 316 & 8 & 1.542 & 1.542 & 0.0 & 281.9 & 1.546 & 1.542 & 0.3 & 21 \\
+Brooklyn & \textsc{D3} & TAIL+ & 316 & 8 & 1.550 & 1.542 & 0.5 & 165.3 & 1.551 & 1.542 & 0.5 & 27 \\
+Brooklyn & \textsc{D3} & TIGHT+ & 316 & 8 & 1.542 & 1.542 & 0.0 & 155.1 & 1.542 & 1.542 & 0.3 & 23 \\
+\addlinespace[2pt]
+Brooklyn & \textsc{3days} & BAL & 684 & 24 & 2.413 & 2.413 & 0.0 & 405.9 & 2.413 & 2.413 & 0.3 & 14 \\
+Brooklyn & \textsc{3days} & HARD & 684 & 24 & 1.667 & 1.667 & 0.0 & 2976.7 & 1.667 & 1.667 & 0.4 & 49 \\
+Brooklyn & \textsc{3days} & COV & 684 & 24 & 1.541 & 1.541 & 0.0 & 538.2 & 1.553 & 1.541 & 0.5 & 51 \\
+Brooklyn & \textsc{3days} & REL & 684 & 24 & 1.545 & 1.541 & 0.3 & 1893.6 & 1.547 & 1.541 & 0.6 & 46 \\
+Brooklyn & \textsc{3days} & TAIL+ & 684 & 24 & 1.542 & 1.541 & 0.1 & 852.7 & 1.555 & 1.541 & 1.2 & 72 \\
+Brooklyn & \textsc{3days} & TIGHT+ & 684 & 24 & 1.547 & 1.541 & 0.4 & 849.8 & 1.547 & 1.541 & 1.0 & 54 \\
+\addlinespace[2pt]
+Brooklyn & \textsc{week} & BAL & 2209 & 73 & 9.378 & 1.617 & 82.8 & TL & 2.665 & 2.665 & 0.7 & 45 \\
+Brooklyn & \textsc{week} & HARD & 2209 & 73 & 12.202 & 1.541 & 87.4 & TL & 1.762 & 1.762 & 2.8 & 161 \\
+Brooklyn & \textsc{week} & COV & 2209 & 73 & 5.074 & 1.541 & 69.6 & TL & 1.556 & 1.541 & 2.2 & 181 \\
+Brooklyn & \textsc{week} & REL & 2209 & 73 & 2.020 & 1.541 & 23.7 & TL & 1.556 & 1.541 & 1.9 & 162 \\
+Brooklyn & \textsc{week} & TAIL+ & 2209 & 73 & 4.381 & 1.541 & 64.8 & TL & 1.556 & 1.541 & 4.2 & 270 \\
+Brooklyn & \textsc{week} & TIGHT+ & 2209 & 73 & 3.980 & 1.541 & 61.3 & TL & 1.555 & 1.541 & 2.6 & 195 \\
+\addlinespace[2pt]
+\midrule
+Manhattan & \textsc{night} & BAL & 101 & 2 & 1.840 & 1.840 & 0.0 & 1.9 & 1.840 & 1.840 & 0.1 & 5 \\
+Manhattan & \textsc{night} & HARD & 101 & 2 & 1.510 & 1.510 & 0.0 & 2.2 & 1.510 & 1.510 & $<0.1$ & 11 \\
+Manhattan & \textsc{night} & COV & 101 & 2 & 1.463 & 1.463 & 0.0 & 8.2 & 1.476 & 1.463 & 0.1 & 7 \\
+Manhattan & \textsc{night} & REL & 101 & 2 & 1.463 & 1.463 & 0.0 & 7.4 & 1.465 & 1.463 & 0.2 & 7 \\
+Manhattan & \textsc{night} & TAIL+ & 101 & 2 & 1.465 & 1.463 & 0.2 & 10.1 & 1.469 & 1.463 & 0.2 & 16 \\
+Manhattan & \textsc{night} & TIGHT+ & 101 & 2 & 1.474 & 1.463 & 0.7 & 7.7 & 1.474 & 1.463 & 0.1 & 8 \\
+\addlinespace[2pt]
+Manhattan & \textsc{peak} & BAL & 165 & 8 & 8.108 & 8.108 & 0.0 & 0.6 & 8.108 & 8.108 & $<0.1$ & 2 \\
+Manhattan & \textsc{peak} & HARD & 165 & 8 & 2.287 & 2.287 & 0.0 & 25.1 & 2.287 & 2.287 & 0.1 & 10 \\
+Manhattan & \textsc{peak} & COV & 165 & 8 & 1.553 & 1.553 & 0.0 & 26.4 & 1.566 & 1.553 & 0.3 & 22 \\
+Manhattan & \textsc{peak} & REL & 165 & 8 & 1.555 & 1.553 & 0.1 & 40.7 & 1.566 & 1.553 & 0.2 & 16 \\
+Manhattan & \textsc{peak} & TAIL+ & 165 & 8 & 1.555 & 1.553 & 0.2 & 25.8 & 1.563 & 1.553 & 0.2 & 26 \\
+Manhattan & \textsc{peak} & TIGHT+ & 165 & 8 & 1.553 & 1.553 & 0.0 & 31.9 & 1.568 & 1.553 & 0.3 & 24 \\
+\addlinespace[2pt]
+Manhattan & \textsc{D1} & BAL & 263 & 10 & 3.240 & 3.240 & 0.0 & 17.4 & 3.240 & 3.240 & $<0.1$ & 6 \\
+Manhattan & \textsc{D1} & HARD & 263 & 10 & 2.216 & 2.216 & 0.0 & 63.7 & 2.216 & 2.216 & 0.2 & 19 \\
+Manhattan & \textsc{D1} & COV & 263 & 10 & 1.514 & 1.505 & 0.6 & 186.8 & 1.514 & 1.505 & 0.3 & 39 \\
+Manhattan & \textsc{D1} & REL & 263 & 10 & 1.517 & 1.505 & 0.8 & 217.9 & 1.519 & 1.505 & 0.4 & 31 \\
+Manhattan & \textsc{D1} & TAIL+ & 263 & 10 & 1.517 & 1.505 & 0.8 & 162.1 & 1.517 & 1.505 & 0.7 & 57 \\
+Manhattan & \textsc{D1} & TIGHT+ & 263 & 10 & 1.508 & 1.505 & 0.2 & 201.3 & 1.512 & 1.505 & 0.4 & 43 \\
+\addlinespace[2pt]
+Manhattan & \textsc{D2} & BAL & 233 & 2 & 2.139 & 2.139 & 0.0 & 10.2 & 2.139 & 2.139 & 0.2 & 11 \\
+Manhattan & \textsc{D2} & HARD & 233 & 2 & 1.593 & 1.582 & 0.7 & 60.4 & 1.593 & 1.593 & 0.4 & 23 \\
+Manhattan & \textsc{D2} & COV & 233 & 2 & 1.484 & 1.484 & 0.0 & 65.5 & 1.498 & 1.484 & 0.2 & 23 \\
+Manhattan & \textsc{D2} & REL & 233 & 2 & 1.488 & 1.484 & 0.2 & 66.8 & 1.496 & 1.484 & 0.2 & 20 \\
+Manhattan & \textsc{D2} & TAIL+ & 233 & 2 & 1.487 & 1.484 & 0.2 & 61.7 & 1.497 & 1.484 & 0.2 & 33 \\
+Manhattan & \textsc{D2} & TIGHT+ & 233 & 2 & 1.484 & 1.484 & 0.0 & 88.8 & 1.484 & 1.484 & 0.6 & 26 \\
+\addlinespace[2pt]
+Manhattan & \textsc{D3} & BAL & 259 & 9 & 3.028 & 3.028 & 0.0 & 16.5 & 3.028 & 3.028 & $<0.1$ & 5 \\
+Manhattan & \textsc{D3} & HARD & 259 & 9 & 1.977 & 1.977 & 0.0 & 176.1 & 1.977 & 1.977 & 0.1 & 19 \\
+Manhattan & \textsc{D3} & COV & 259 & 9 & 1.515 & 1.502 & 0.9 & 177.7 & 1.515 & 1.502 & 0.5 & 28 \\
+Manhattan & \textsc{D3} & REL & 259 & 9 & 1.515 & 1.502 & 0.9 & 135.4 & 1.515 & 1.502 & 0.2 & 23 \\
+Manhattan & \textsc{D3} & TAIL+ & 259 & 9 & 1.502 & 1.502 & 0.0 & 64.4 & 1.512 & 1.502 & 0.4 & 38 \\
+Manhattan & \textsc{D3} & TIGHT+ & 259 & 9 & 1.502 & 1.502 & 0.0 & 213.0 & 1.512 & 1.502 & 0.5 & 32 \\
+\addlinespace[2pt]
+Manhattan & \textsc{3days} & BAL & 526 & 11 & 2.410 & 2.410 & 0.0 & 432.4 & 2.410 & 2.410 & 0.2 & 17 \\
+Manhattan & \textsc{3days} & HARD & 526 & 11 & 1.790 & 1.790 & 0.0 & 2966.0 & 1.790 & 1.790 & 0.7 & 44 \\
+Manhattan & \textsc{3days} & COV & 526 & 11 & 1.504 & 1.490 & 0.9 & 925.4 & 1.504 & 1.490 & 0.7 & 55 \\
+Manhattan & \textsc{3days} & REL & 526 & 11 & 1.492 & 1.490 & 0.1 & 464.9 & 1.503 & 1.490 & 0.6 & 47 \\
+Manhattan & \textsc{3days} & TAIL+ & 526 & 11 & 1.490 & 1.490 & 0.0 & 520.3 & 1.503 & 1.490 & 1.2 & 78 \\
+Manhattan & \textsc{3days} & TIGHT+ & 526 & 11 & 1.501 & 1.490 & 0.7 & 717.1 & 1.501 & 1.490 & 1.0 & 62 \\
+\addlinespace[2pt]
+Manhattan & \textsc{week} & BAL & 1887 & 55 & 5.638 & 1.748 & 69.0 & TL & 2.684 & 2.684 & 0.7 & 44 \\
+Manhattan & \textsc{week} & HARD & 1887 & 55 & 4.695 & 1.508 & 67.9 & TL & 1.940 & 1.940 & 2.5 & 144 \\
+Manhattan & \textsc{week} & COV & 1887 & 55 & 3.567 & 1.508 & 57.7 & TL & 1.523 & 1.508 & 3.6 & 211 \\
+Manhattan & \textsc{week} & REL & 1887 & 55 & 1.508 & 1.508 & 0.0 & 2342.6 & 1.523 & 1.508 & 3.0 & 184 \\
+Manhattan & \textsc{week} & TAIL+ & 1887 & 55 & 5.696 & 1.508 & 73.5 & TL & 1.523 & 1.508 & 4.5 & 301 \\
+Manhattan & \textsc{week} & TIGHT+ & 1887 & 55 & 2.415 & 1.508 & 37.5 & TL & 1.520 & 1.508 & 3.0 & 229 \\
+\addlinespace[2pt]
+\midrule
+Queens & \textsc{night} & BAL & 86 & 0 & 1.481 & 1.481 & 0.0 & 0.9 & 1.481 & 1.481 & 0.2 & 6 \\
+Queens & \textsc{night} & HARD & 86 & 0 & 1.453 & 1.453 & 0.0 & 1.6 & 1.453 & 1.441 & $<0.1$ & 9 \\
+Queens & \textsc{night} & COV & 86 & 0 & 1.441 & 1.441 & 0.0 & 7.1 & 1.450 & 1.441 & $<0.1$ & 6 \\
+Queens & \textsc{night} & REL & 86 & 0 & 1.446 & 1.441 & 0.4 & 1.0 & 1.446 & 1.441 & $<0.1$ & 5 \\
+Queens & \textsc{night} & TAIL+ & 86 & 0 & 1.449 & 1.441 & 0.5 & 7.4 & 1.451 & 1.441 & 0.2 & 14 \\
+Queens & \textsc{night} & TIGHT+ & 86 & 0 & 1.441 & 1.441 & 0.0 & 9.0 & 1.452 & 1.441 & 0.1 & 7 \\
+\addlinespace[2pt]
+Queens & \textsc{peak} & BAL & 129 & 2 & 1.872 & 1.872 & 0.0 & 1.8 & 1.872 & 1.872 & $<0.1$ & 8 \\
+Queens & \textsc{peak} & HARD & 129 & 2 & 1.612 & 1.612 & 0.0 & 2.8 & 1.612 & 1.612 & 0.1 & 14 \\
+Queens & \textsc{peak} & COV & 129 & 2 & 1.502 & 1.502 & 0.0 & 19.7 & 1.508 & 1.502 & 0.2 & 12 \\
+Queens & \textsc{peak} & REL & 129 & 2 & 1.505 & 1.502 & 0.2 & 12.0 & 1.510 & 1.502 & $<0.1$ & 10 \\
+Queens & \textsc{peak} & TAIL+ & 129 & 2 & 1.502 & 1.502 & 0.0 & 21.2 & 1.516 & 1.502 & 0.2 & 18 \\
+Queens & \textsc{peak} & TIGHT+ & 129 & 2 & 1.502 & 1.502 & 0.0 & 19.6 & 1.502 & 1.502 & 0.2 & 13 \\
+\addlinespace[2pt]
+Queens & \textsc{D1} & BAL & 209 & 6 & 3.317 & 3.317 & 0.0 & 12.5 & 3.317 & 3.317 & $<0.1$ & 6 \\
+Queens & \textsc{D1} & HARD & 209 & 6 & 1.973 & 1.959 & 0.7 & 35.6 & 1.973 & 1.973 & 0.2 & 17 \\
+Queens & \textsc{D1} & COV & 209 & 6 & 1.471 & 1.468 & 0.2 & 49.1 & 1.479 & 1.468 & 0.3 & 26 \\
+Queens & \textsc{D1} & REL & 209 & 6 & 1.468 & 1.468 & 0.0 & 106.2 & 1.482 & 1.468 & 0.4 & 22 \\
+Queens & \textsc{D1} & TAIL+ & 209 & 6 & 1.468 & 1.468 & 0.0 & 52.9 & 1.474 & 1.468 & 0.5 & 33 \\
+Queens & \textsc{D1} & TIGHT+ & 209 & 6 & 1.468 & 1.468 & 0.0 & 50.3 & 1.481 & 1.468 & 0.4 & 27 \\
+\addlinespace[2pt]
+Queens & \textsc{D2} & BAL & 226 & 5 & 2.357 & 2.357 & 0.0 & 67.0 & 2.357 & 2.357 & $<0.1$ & 8 \\
+Queens & \textsc{D2} & HARD & 226 & 5 & 1.766 & 1.766 & 0.0 & 88.0 & 1.766 & 1.766 & 0.3 & 19 \\
+Queens & \textsc{D2} & COV & 226 & 5 & 1.479 & 1.479 & 0.0 & 53.2 & 1.493 & 1.479 & 0.3 & 20 \\
+Queens & \textsc{D2} & REL & 226 & 5 & 1.481 & 1.479 & 0.2 & 79.7 & 1.481 & 1.479 & $<0.1$ & 20 \\
+Queens & \textsc{D2} & TAIL+ & 226 & 5 & 1.490 & 1.479 & 0.8 & 104.4 & 1.492 & 1.479 & 0.4 & 36 \\
+Queens & \textsc{D2} & TIGHT+ & 226 & 5 & 1.492 & 1.479 & 0.9 & 57.5 & 1.492 & 1.479 & 0.2 & 23 \\
+\addlinespace[2pt]
+Queens & \textsc{D3} & BAL & 228 & 3 & 1.874 & 1.874 & 0.0 & 7.3 & 1.874 & 1.874 & 0.1 & 13 \\
+Queens & \textsc{D3} & HARD & 228 & 3 & 1.555 & 1.555 & 0.0 & 24.2 & 1.555 & 1.555 & 0.1 & 22 \\
+Queens & \textsc{D3} & COV & 228 & 3 & 1.488 & 1.480 & 0.5 & 109.6 & 1.488 & 1.480 & 0.2 & 19 \\
+Queens & \textsc{D3} & REL & 228 & 3 & 1.488 & 1.480 & 0.6 & 118.2 & 1.488 & 1.480 & 0.1 & 17 \\
+Queens & \textsc{D3} & TAIL+ & 228 & 3 & 1.493 & 1.480 & 0.9 & 130.7 & 1.494 & 1.480 & 0.5 & 36 \\
+Queens & \textsc{D3} & TIGHT+ & 228 & 3 & 1.491 & 1.480 & 0.8 & 51.4 & 1.491 & 1.480 & 0.2 & 21 \\
+\addlinespace[2pt]
+Queens & \textsc{3days} & BAL & 495 & 10 & 2.229 & 2.229 & 0.0 & 196.3 & 2.229 & 2.229 & 0.2 & 18 \\
+Queens & \textsc{3days} & HARD & 495 & 10 & 1.589 & 1.589 & 0.0 & 1388.0 & 1.589 & 1.589 & 0.8 & 44 \\
+Queens & \textsc{3days} & COV & 495 & 10 & 1.491 & 1.480 & 0.7 & 512.2 & 1.494 & 1.480 & 0.6 & 41 \\
+Queens & \textsc{3days} & REL & 495 & 10 & 1.488 & 1.480 & 0.6 & 630.7 & 1.488 & 1.480 & 0.4 & 39 \\
+Queens & \textsc{3days} & TAIL+ & 495 & 10 & 1.494 & 1.480 & 1.0 & 515.4 & 1.494 & 1.480 & 1.5 & 77 \\
+Queens & \textsc{3days} & TIGHT+ & 495 & 10 & 1.493 & 1.480 & 0.9 & 543.9 & 1.494 & 1.480 & 0.4 & 47 \\
+\addlinespace[2pt]
+Queens & \textsc{week} & BAL & 1613 & 42 & 3.852 & 1.646 & 57.3 & TL & 2.314 & 2.314 & 0.7 & 42 \\
+Queens & \textsc{week} & HARD & 1613 & 42 & 7.824 & 1.481 & 81.1 & TL & 1.734 & 1.734 & 2.0 & 131 \\
+Queens & \textsc{week} & COV & 1613 & 42 & 2.624 & 1.481 & 43.5 & TL & 1.495 & 1.481 & 1.9 & 142 \\
+Queens & \textsc{week} & REL & 1613 & 42 & 1.481 & 1.481 & 0.0 & 2103.9 & 1.495 & 1.481 & 2.1 & 132 \\
+Queens & \textsc{week} & TAIL+ & 1613 & 42 & 3.248 & 1.481 & 54.4 & TL & 1.496 & 1.481 & 2.6 & 215 \\
+Queens & \textsc{week} & TIGHT+ & 1613 & 42 & 2.869 & 1.481 & 48.4 & TL & 1.495 & 1.481 & 2.1 & 152 \\
+\addlinespace[2pt]
+\end{longtable}}
+
+\FloatBarrier
+\section{Case Study. Additional Plots}
+\label{sec:case_study}
+ \begin{figure}
+  \centering
+ {\includegraphics[width=.75\textwidth]{../figures/boxplot_response_time_borough.png}}
+\caption{Boxplots of obtained response times with the estimated rates and those obtained with our models for each borough.\label{fig:boxplot_response_time_borough}}
+\end{figure}
+
+ \begin{figure}
+  \centering
+ {\includegraphics[width=.75\textwidth]{../figures/boxplot_response_time_profile.png}}
+\caption{Boxplots of obtained response times with the estimated rates and those obtained with our models for each parameters profile.\label{fig:efficiency_profiles}}
+\end{figure}
+
+ \begin{figure}
+  \centering
+ {\includegraphics[width=0.75\textwidth]{../figures/barplot_cvar_borough.png}}
+\caption{Relative change in the CVaR of \VB{expected} total response time by borough with respect to the current system.
+Negative values indicate a reduction \VB{of the largest expected} response times under the optimal design.\label{fig:barplot_cvar_borough}}
+\end{figure}
+
+ \begin{figure}
+  \centering
+ {\includegraphics[width=.75\textwidth]{../figures/barplot_cvar_profile.png}}
+\caption{Relative change in the CVaR of \VB{expected} total response time by operational profile with respect to the current system.
+Negative values indicate improved protection \VB{of the worst-served demand points} under the optimal design.\label{fig:barplot_cvar_profile}}
+\end{figure}
+
+ \begin{figure}
+  \centering
+ {\includegraphics[width=0.75\textwidth]{../figures/barplot_cong_profile.png}}
+\caption{Congestion level deviation with respect to the current system by profile.
+Negative values indicate a reduction in congestion level under the optimal design.\label{fig:barplot_cong_profile}}
+\end{figure}
+
+ \begin{figure}[h]
+  \centering
+ {\includegraphics[width=.75\textwidth]{../figures/barplot_cost_profile.png}}
+\caption{Cost deviation with respect to the current system by operational profile.
+Values above zero indicate an increase in cost under the optimal design.\label{fig:barplot_cost_profile}}
+\end{figure}
+
+
+\end{document}
