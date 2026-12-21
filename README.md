@@ -4,6 +4,8 @@ Code, data and results of the paper
 
 > V. Blanco, M. Martínez-Antón and J. Puerto. *Multi-Regime Service System Design under Congestion and Robustness: An Exponential Cone Optimization Approach.*
 
+Preprint: [arXiv:2602.16021](https://arxiv.org/abs/2602.16021) (under the title *Exponential Conic Optimization for Multi-Regime Service System Design under Congestion and Tail-Risk Control*).
+
 The online supplement of the paper, with the performance profiles and boxplots by borough, the results of each instance and the additional plots of the case study, is [`supplement/online_appendix.pdf`](supplement/online_appendix.pdf).
 
 ## Contents
