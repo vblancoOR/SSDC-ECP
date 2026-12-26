@@ -1,7 +1,7 @@
-"""Held-out test with and without the CVaR constraint, for the two bounds on the probability of waiting of the remark on regimes with several servers:
-C_r<=1 (columns one_*) and the sharper C_r<=Lambda_r/mu_r (columns rho_*).  Response time until arrival, ZIP codes as demand points (INJURY, SICK), target of 120 minutes.
+"""Held-out test with and without the CVaR constraint, last test of the case study, where each regime has several ambulances.  Two bounds on the probability of waiting:
+C_r<=1 (columns one_*) and the sharper C_r<=Lambda_r/mu_r (columns rho_*), which is the one reported in the paper.  Response time until arrival, ZIP codes as demand points (INJURY, SICK), target of 120 minutes.
 Designs with the calls of 2024, replay of the recorded calls of January-August 2025.  c_r = mean busy time, so c'mu is the number of ambulances, and kappa=0.1.
-With the CVaR constraint, Gamma = psi x average of the largest mean response times of the ZIP codes in 2024.  Output: results/held_out_test_bounds.csv"""
+Gamma = psi x average of the largest mean response times of the ZIP codes in 2024.  The CVaR observed in 2025 is compared with Gamma also for the designs without the CVaR constraint.  Output: results/held_out_test_bounds.csv"""
 # --- data and helpers (calibration of busy and travel times, Erlang C, trace replay) ---
 from common import *
 import heapq
@@ -49,8 +49,8 @@ for b in BOROUGHS:
     Lam=ct.sum(0)/T; a=Lam*S; D=120-t
     for tl in (0,1):
         for pr,(beta,al,psi) in PROFILES.items():
-            k=ceil(beta*n-1e-9); K=max(1,ceil((1-beta)*n-1e-9)); G=psi*np.sort(ob)[-K:].mean() if tl else 1e4
-            r=dict(borough=b,cvar=tl,profile=pr,alpha=al,beta=beta,Gamma=G if tl else np.nan,n_zip=n,required=k/n)
+            k=ceil(beta*n-1e-9); K=max(1,ceil((1-beta)*n-1e-9)); G0=psi*np.sort(ob)[-K:].mean(); G=G0 if tl else 1e4
+            r=dict(borough=b,cvar=tl,profile=pr,alpha=al,beta=beta,Gamma=G0,n_zip=n,required=k/n)
             tm=lambda y:np.sort(t+p@y)[-K:].mean()
             def exok(ms):
                 if any(mm<=aa for mm,aa in zip(ms,a)): return False
@@ -60,12 +60,11 @@ for b in BOROUGHS:
                 x,gap=design(p,S,Lam,t,D,al,k,K,G,sharp=sh); m=np.ceil(a+x*S-1e-6).astype(int); rho=a/(a+x*S) if sh else np.ones(2)
                 assert ((p*rho*np.exp(-np.outer(D,x))).sum(1)<=al*(1+1e-4)).sum()>=k and tm(rho/x)<=G*(1+1e-4)
                 assert exok(m)
-                W=replay(tt,ty,bu,m); v=np.bincount(zi,weights=(W+tv>120),minlength=n)/nz; r.update({nm+"_fleet":(a+x*S).sum(),nm+"_ambulances":m.sum(),nm+"_sla_ok":(v<=al).mean()>=k/n-1e-9,nm+"_max_violation":v.max(),nm+"_mean_wait":W.mean(),nm+"_gap":gap,nm+"_cvar_ok":np.sort((np.bincount(zi,weights=W+tv,minlength=n)/nz))[-K:].mean()<=G})
+                W=replay(tt,ty,bu,m); cv=np.sort(np.bincount(zi,weights=W+tv,minlength=n)/nz)[-K:].mean(); v=np.bincount(zi,weights=(W+tv>120),minlength=n)/nz; r.update({nm+"_fleet":(a+x*S).sum(),nm+"_ambulances":m.sum(),nm+"_sla_ok":(v<=al).mean()>=k/n-1e-9,nm+"_max_violation":v.max(),nm+"_mean_wait":W.mean(),nm+"_gap":gap,nm+"_cvar_obs":cv,nm+"_cvar_ok":cv<=G0})
             lo=[int(v)+1 for v in a]; ex=next(tot for tot in range(sum(lo),60) if any(exok((i,tot-i)) for i in range(lo[0],tot-lo[1]+1))); r["exact_ambulances"]=ex
             rows.append(r)
 o=pd.DataFrame(rows)
-for nm in ("one","rho"): o[nm+"_cvar_ok"]=o[nm+"_cvar_ok"].where(o.cvar==1)
 o.to_csv(os.path.join(ROOT,"results","held_out_test_bounds.csv"),index=False)
 for tl,g in o.groupby("cvar"):
     print("with" if tl else "without","CVaR: ambulances (C<=1, C<=rho, exact)",g.one_ambulances.mean().round(1),g.rho_ambulances.mean().round(1),g.exact_ambulances.mean().round(1),
-          "| SLAs satisfied",int(g.one_sla_ok.sum()),int(g.rho_sla_ok.sum()),"of",len(g),*(("| CVaR satisfied",int(g.one_cvar_ok.sum()),int(g.rho_cvar_ok.sum())) if tl else ()))
+          "| SLAs satisfied",int(g.one_sla_ok.sum()),int(g.rho_sla_ok.sum()),"of",len(g),"| CVaR satisfied",int(g.one_cvar_ok.sum()),int(g.rho_cvar_ok.sum()))
