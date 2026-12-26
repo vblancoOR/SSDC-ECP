@@ -28,6 +28,7 @@ The online supplement of the paper, with the performance profiles and boxplots b
 - `make_boxplots_table.py`, `make_figures.py`: figures, table of results by instance and summary.
 - `case_study_year.py`: full-year case study (historical benchmark, optimized design and budget-matched baselines).
 - `held_out_test.py`: test of the guarantees on held-out calls with the response time until the arrival of the ambulance.
+- `held_out_test_bounds.py`: the same test with and without the CVaR constraint, for the bounds $C_r\le 1$ and $C_r\le\Lambda_r/\mu_r$ on the probability of waiting.
 
 Two incidents are in conflict if they occur in the same dispatch area within one minute of each other.
 
@@ -48,7 +49,7 @@ From this folder:
 ./run.sh benchmark      # compact formulation, 168 instances, one hour limit each (about 1.5 days)
 ./run.sh decomposition  # decomposition and reference values, 168 instances (a few minutes)
 ./run.sh case_study     # results/case_study_year.csv
-./run.sh held_out       # results/held_out_test.csv
+./run.sh held_out       # results/held_out_test.csv and results/held_out_test_bounds.csv
 ./run.sh figures        # figures, table and summary from results/, written to output/
 ```
 
@@ -64,7 +65,9 @@ Mac Studio with Apple M1 Max (10 cores) and 64 GB RAM, one instance at a time, d
 - `results/benchmark_decomposition.jsonl`: decomposition reported in the paper (`G_*`, Gurobi masters and Mosek subproblems) and reference values (`exact`, Mosek).
 - `results/benchmark.jsonl`: both merged, as used for the figures and the table: compact (`C_*`), decomposition (`B_*`), reference value (`exact`).
 
-For each method: `status` (optimal within 1%, limit or infeasible), `time` (seconds), `ub` (best objective value), `lb` (lower bound) and, for the decomposition, `it` (iterations) and `tM` (time in the master problems). One instance (Bronx, peak, BAL) is infeasible.
+- `results/held_out_test_bounds.csv`: one line per borough, profile and use of the CVaR constraint (`cvar`), for the bounds $C_r\le 1$ (`one_*`) and $C_r\le\Lambda_r/\mu_r$ (`rho_*`): number of ambulances before and after rounding up (`fleet`, `ambulances`), whether the SLAs and the CVaR bound hold in the calls of 2025 (`sla_ok`, `cvar_ok`), largest proportion of late calls in a ZIP code (`max_violation`) and mean wait in minutes (`mean_wait`). `exact_ambulances` is the smallest fleet given by the exact M/M/m formula.
+
+In the benchmark files, for each method: `status` (optimal within 1%, limit or infeasible), `time` (seconds), `ub` (best objective value), `lb` (lower bound) and, for the decomposition, `it` (iterations) and `tM` (time in the master problems). One instance (Bronx, peak, BAL) is infeasible.
 
 Rerunning `case_study_year.py` with the current code (Mosek for the convex problems) reproduces `results/case_study_year.csv`, which was computed with SciPy, up to relative differences of $10^{-4}$.
 

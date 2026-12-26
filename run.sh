@@ -4,7 +4,7 @@
 #   ./run.sh benchmark      compact formulation and reference values, 168 instances (about 1.5 days)
 #   ./run.sh decomposition  decomposition (Gurobi masters, Mosek subproblems) and reference values, 168 instances (minutes)
 #   ./run.sh case_study     full-year case study (results/case_study_year.csv)
-#   ./run.sh held_out       held-out test with the response time until arrival (results/held_out_test.csv)
+#   ./run.sh held_out       held-out test with the response time until arrival (results/held_out_test.csv, held_out_test_bounds.csv)
 #   ./run.sh figures        figures, per-instance table and summary from results/, written to output/
 # All runs are resumable or quick to repeat.  Results are written to results/.
 cd "${0:A:h}"
@@ -39,7 +39,7 @@ case "$1" in
   case_study)
     (cd src && python3 -W ignore case_study_year.py);;
   held_out)
-    (cd src && python3 -W ignore held_out_test.py);;
+    (cd src && python3 -W ignore held_out_test.py && python3 -W ignore held_out_test_bounds.py);;
   figures)
     mkdir -p output
     (cd src && python3 make_boxplots_table.py ../results/benchmark.jsonl ../output && python3 make_figures.py new ../output ../results/benchmark.jsonl) | tee output/summary.txt
