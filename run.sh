@@ -43,6 +43,7 @@ case "$1" in
   figures)
     mkdir -p output
     (cd src && python3 make_boxplots_table.py ../results/benchmark.jsonl ../output && python3 make_figures.py new ../output ../results/benchmark.jsonl) | tee output/summary.txt
+    (cd src && python3 make_paper_figures.py ../output)
     echo "Figures, table and summary written to output/";;
   *) sed -n 2,9p "$0";;
 esac

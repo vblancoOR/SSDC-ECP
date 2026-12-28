@@ -1,8 +1,8 @@
-# Multi-Regime Service System Design under Congestion and Robustness
+# Multi-Regime Queueing System Design under Service-Level Agreements
 
 Code, data and results of the paper
 
-> V. Blanco, M. Martínez-Antón and J. Puerto. *Multi-Regime Service System Design under Congestion and Robustness: An Exponential Cone Optimization Approach.*
+> V. Blanco, M. Martínez-Antón and J. Puerto. *Multi-Regime Queueing System Design under Service-Level Agreements: An Exponential Cone Optimization Approach.*
 
 Preprint: [arXiv:2602.16021](https://arxiv.org/abs/2602.16021) (under the title *Exponential Conic Optimization for Multi-Regime Service System Design under Congestion and Tail-Risk Control*).
 
@@ -25,7 +25,8 @@ The online supplement of the paper, with the performance profiles and boxplots b
 - `hetero.py`: compact formulation (Mosek), decomposition with optimality cuts (master problems with Gurobi or HiGHS, subproblems with Mosek).
 - `run_benchmark.py`: 168 instances (4 boroughs × 7 windows × 6 profiles) with the compact formulation, the decomposition and the reference value.
 - `run_gurobi.py`: decomposition with Gurobi master problems and Mosek subproblems, and reference values with Mosek. It merges its results with those of the compact formulation into `results/benchmark.jsonl`.
-- `make_boxplots_table.py`, `make_figures.py`: figures, table of results by instance and summary.
+- `make_boxplots_table.py`, `make_figures.py`: figures of the supplement, table of results by instance and summary.
+- `make_paper_figures.py`: figures of the results in the paper.
 - `case_study_year.py`: full-year case study (historical benchmark, optimized design and budget-matched baselines).
 - `held_out_test.py`: test of the guarantees on held-out calls with the response time until the arrival of the ambulance.
 - `held_out_test_bounds.py`: the same test with and without the CVaR constraint, for the bounds $C_r\le 1$ and $C_r\le\Lambda_r/\mu_r$ on the probability of waiting.
