@@ -67,6 +67,12 @@ This supplement contains the additional results of the computational experiments
 
 
 
+\begin{figure}[htbp]
+\centering
+{\includegraphics[width=0.32\textwidth]{../figures/dev_by_borough.pdf}~\includegraphics[width=0.32\textwidth]{../figures/dev_by_profile.pdf}~\includegraphics[width=0.32\textwidth]{../figures/dev_by_scenario.pdf}}
+\caption{Deviation of the best solution of the compact formulation with respect to the solution of the decomposition, in \%, by borough, profile, and scenario. Each circle beyond the whiskers is one instance.\label{fig:devs}}
+\end{figure}
+
 \FloatBarrier
 \section{Computational Performance. Results by Instance}
 \label{app:instances}
@@ -285,47 +291,49 @@ Queens & \textsc{week} & TIGHT+ & 1613 & 42 & 2.869 & 1.481 & 48.4 & TL & 1.495 
 \end{longtable}}
 
 \FloatBarrier
-\section{Case Study. Additional Plots}
+\section{Case Study. Additional Results}
 \label{sec:case_study}
- \begin{figure}
-  \centering
- {\includegraphics[width=.75\textwidth]{../figures/boxplot_response_time_borough.png}}
-\caption{Boxplots of obtained response times with the estimated rates and those obtained with our models for each borough.\label{fig:boxplot_response_time_borough}}
+The following figures compare the optimized designs of the case study with the historical benchmark defined in the paper. The changes by borough are averages over the six profiles, and the changes by profile are averages over the four boroughs. The profiles are sorted by their coverage level $\beta$. All the times refer to the whole service, until the incident is closed.
+
+\begin{figure}[htbp]
+\centering
+{\includegraphics[width=0.48\textwidth]{../figures/violin_response_time.pdf}~\includegraphics[width=0.48\textwidth]{../figures/violin_cvar.pdf}}
+\caption{Expected response time of the incidents (left) and its CVaR by borough and profile (right), in minutes, in the historical benchmark and in the optimized designs.\label{fig:violin}}
 \end{figure}
 
- \begin{figure}
-  \centering
- {\includegraphics[width=.75\textwidth]{../figures/boxplot_response_time_profile.png}}
-\caption{Boxplots of obtained response times with the estimated rates and those obtained with our models for each parameters profile.\label{fig:efficiency_profiles}}
+\begin{figure}[htbp]
+\centering
+{\includegraphics[width=0.48\textwidth]{../figures/response_time_by_borough.pdf}~\includegraphics[width=0.48\textwidth]{../figures/response_time_by_profile.pdf}}
+\caption{Expected response time of the incidents, in minutes, by borough (left) and by profile (right).\label{fig:rt}}
 \end{figure}
 
- \begin{figure}
-  \centering
- {\includegraphics[width=0.75\textwidth]{../figures/barplot_cvar_borough.png}}
-\caption{Relative change in the CVaR of \VB{expected} total response time by borough with respect to the current system.
-Negative values indicate a reduction \VB{of the largest expected} response times under the optimal design.\label{fig:barplot_cvar_borough}}
+\begin{figure}[htbp]
+\centering
+{\includegraphics[width=0.48\textwidth]{../figures/cvar_by_borough.pdf}~\includegraphics[width=0.48\textwidth]{../figures/cvar_by_profile.pdf}}
+\caption{Average change in the CVaR of the expected response times, in \%, with respect to the historical benchmark, by borough (left) and by profile (right).\label{fig:cvar}}
 \end{figure}
 
- \begin{figure}
-  \centering
- {\includegraphics[width=.75\textwidth]{../figures/barplot_cvar_profile.png}}
-\caption{Relative change in the CVaR of \VB{expected} total response time by operational profile with respect to the current system.
-Negative values indicate improved protection \VB{of the worst-served demand points} under the optimal design.\label{fig:barplot_cvar_profile}}
+\begin{figure}[htbp]
+\centering
+{\includegraphics[width=0.48\textwidth]{../figures/utilization_by_borough.pdf}~\includegraphics[width=0.48\textwidth]{../figures/utilization_by_profile.pdf}}
+\caption{Average change in the mean utilization of the regimes, in \%, with respect to the historical benchmark, by borough (left) and by profile (right).\label{fig:util}}
 \end{figure}
 
- \begin{figure}
-  \centering
- {\includegraphics[width=0.75\textwidth]{../figures/barplot_cong_profile.png}}
-\caption{Congestion level deviation with respect to the current system by profile.
-Negative values indicate a reduction in congestion level under the optimal design.\label{fig:barplot_cong_profile}}
-\end{figure}
+Table~\ref{tab:kappa} shows the effect of the weight $\kappa$ of the congestion penalty. The paper uses $\kappa=0.1$. For small values of $\kappa$ the SLAs determine the capacities and the profiles lead to different costs. For large values, the capacities are determined by $\kappa$ in most of the designs. The CVaR constraint is not active in any of them.
 
- \begin{figure}[h]
-  \centering
- {\includegraphics[width=.75\textwidth]{../figures/barplot_cost_profile.png}}
-\caption{Cost deviation with respect to the current system by operational profile.
-Values above zero indicate an increase in cost under the optimal design.\label{fig:barplot_cost_profile}}
-\end{figure}
-
+\begin{table}[htbp]
+\centering\small
+\caption{Effect of $\kappa$ on the 24 designs of the case study: number of designs with active SLAs, average expected time in the system (minutes), average utilization (\%), and average cost increase (\%) with respect to the historical benchmark by profile.\label{tab:kappa}}
+\begin{tabular}{rrrrrrrrrr}
+\toprule
+& & & & \multicolumn{6}{c}{Cost increase by profile}\\ \cmidrule(l){5-10}
+$\kappa$ & SLAs active & Time & Utilization & REL & TAIL+ & COV & TIGHT+ & HARD & BAL \\ \midrule
+0.02 & 24 & 11.6 & 32 & 47 & 133 & 79 & 93 & 361 & 617 \\
+0.05 & 20 & 11.1 & 32 & 57 & 133 & 80 & 93 & 361 & 617 \\
+0.1 & 9 & 7.8 & 26 & 138 & 141 & 138 & 138 & 361 & 617 \\
+0.2 & 7 & 4.5 & 17 & 300 & 300 & 300 & 300 & 370 & 617 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}

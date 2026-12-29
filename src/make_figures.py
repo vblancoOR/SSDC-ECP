@@ -12,8 +12,7 @@ for nm,x in [("all",d)]+[(b.lower(),d[d.borough==b]) for b in BOROUGHS]:
         for c,l,k in (("tc","Compact","tab:blue"),("tb","Decomposition","tab:orange")):
             v=np.sort(x[c][x[c]<=T]); plt.step(np.r_[0,v,T],100*np.r_[0,np.arange(1,len(v)+1),len(v)]/len(x),where="post",label=l,color=k)
         plt.xlabel("Computing time (seconds)"); plt.ylabel("Instances solved (%)"); plt.xlim(0,T); plt.ylim(0,100 if T>10 else None); plt.legend(loc="lower right" if T>10 else "center right"); plt.tight_layout(); plt.savefig(f"{OUT}/perf_{z}{nm}.pdf"); plt.close()
-y=pd.read_csv(os.path.join(ROOT,"results","case_study_year.csv")); P=lambda s:np.array([float(v) for v in re.findall(r"\d+\.?\d*(?:e-?\d+)?",s)])
-y["pen"]=[-np.log(P(x)).sum() for x in y.x]; h=y[y.design=="hist"].groupby("borough").pen.first(); o=y[y.design=="opt"].copy(); o["pd"]=100*(o.pen/o.borough.map(h)-1); print(o.groupby("borough").pd.mean().round(1).to_dict(),o.groupby("profile").pd.mean().round(1).to_dict())
+y=pd.read_csv(os.path.join(ROOT,"results","case_study_year.csv")); o=y[y.design=="opt"]; print("utilization change",o.groupby("borough").cong.mean().round(1).to_dict(),o.groupby("profile").cong.mean().round(1).to_dict())
 A=[[],[]];C=[[],[]]
 for b in BOROUGHS:
     t=build(b,"2025-01-01","2026-01-01").data.t; s=np.sort(t); qs=np.quantile(t,np.linspace(0,1,2001))

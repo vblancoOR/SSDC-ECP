@@ -3,7 +3,7 @@
 #   ./run.sh check          checks packages, licenses and data, and solves 6 small instances (about one minute)
 #   ./run.sh benchmark      compact formulation and reference values, 168 instances (about 1.5 days)
 #   ./run.sh decomposition  decomposition (Gurobi masters, Mosek subproblems) and reference values, 168 instances (minutes)
-#   ./run.sh case_study     full-year case study (results/case_study_year.csv)
+#   ./run.sh case_study     full-year case study (results/case_study_year.csv, coverage_cost.csv, kappa_sensitivity.csv)
 #   ./run.sh held_out       held-out test with the response time until arrival (results/held_out_test.csv, held_out_test_bounds.csv)
 #   ./run.sh figures        figures, per-instance table and summary from results/, written to output/
 # All runs are resumable or quick to repeat.  Results are written to results/.
@@ -37,7 +37,7 @@ case "$1" in
   decomposition)
     check; (cd src && $STAY_AWAKE python3 -W ignore run_gurobi.py "${@:2}") 2>&1 | tee -a results/benchmark_decomposition.log;;
   case_study)
-    (cd src && python3 -W ignore case_study_year.py);;
+    (cd src && python3 -W ignore case_study_year.py && python3 -W ignore coverage_cost.py);;
   held_out)
     (cd src && python3 -W ignore held_out_test.py && python3 -W ignore held_out_test_bounds.py);;
   figures)
