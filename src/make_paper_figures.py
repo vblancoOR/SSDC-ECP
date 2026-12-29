@@ -1,4 +1,4 @@
-"""Figures 2 to 6 of the paper, with text sized for the page.  The figures by borough and profile of the supplement are made by the other two scripts.
+"""Figures 2 to 6 of the paper, and performance profiles and computing times by borough of the supplement, with text sized for the page.
 usage: python3 make_paper_figures.py OUTDIR"""
 from common import *
 import json,matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -6,14 +6,15 @@ OUT=sys.argv[1]
 plt.rcParams.update({"font.family":"serif","font.serif":["Times New Roman","Times"],"mathtext.fontset":"cm","font.size":12,"pdf.fonttype":42})
 # Figures 2 (performance profiles) and 6 (congestion and cost by borough)
 d=pd.DataFrame([json.loads(l) for l in open(ROOT+"/results/benchmark.jsonl")]); d=d[d.S_status!="infeasible"]; assert len(d)==167
-tc=np.where(d.C_status=="optimal",d.C_time,np.inf); tb=np.where(d.B_status=="optimal",d.B_time,np.inf)
-for z,X in (("",3600),("zoom_",10)):
-    fig,ax=plt.subplots(figsize=(4.2,3.1))
-    for v,l,k,s in ((tc,"Compact","tab:blue","--"),(tb,"Decomposition","tab:orange","-")):
-        w=np.sort(v[v<=X]); ax.step(np.r_[0,w,X],100*np.r_[0,np.arange(1,len(w)+1),len(w)]/167,where="post",label=l,color=k,ls=s,lw=2)
-    ax.set(xlabel="Computing time (seconds)",ylabel="Instances solved (%)",xlim=(0,X),ylim=(0,106)); ax.set_yticks(range(0,101,20))
-    if X>10: ax.set_xticks([0,1200,2400,3600])
-    ax.legend(loc="lower right" if X>10 else "center right"); fig.tight_layout(); fig.savefig(f"{OUT}/perf_{z}all.pdf"); plt.close()
+T=lambda x,m:np.where(x[m+"_status"]=="optimal",x[m+"_time"],np.inf)
+for nm,x in [("all",d)]+[(b.lower(),d[d.borough==b]) for b in BOROUGHS]:
+    for z,X in (("",3600),("zoom_",10)):
+        fig,ax=plt.subplots(figsize=(4.2,3.1))
+        for v,l,k,s in ((T(x,"C"),"Compact","tab:blue","--"),(T(x,"B"),"Decomposition","tab:orange","-")):
+            w=np.sort(v[v<=X]); ax.step(np.r_[0,w,X],100*np.r_[0,np.arange(1,len(w)+1),len(w)]/len(x),where="post",label=l,color=k,ls=s,lw=2)
+        ax.set(xlabel="Computing time (seconds)",ylabel="Instances solved (%)",xlim=(0,X),ylim=(0,106)); ax.set_yticks(range(0,101,20))
+        if X>10: ax.set_xticks([0,1200,2400,3600])
+        ax.legend(loc="lower right" if X>10 else "center right"); fig.tight_layout(); fig.savefig(f"{OUT}/perf_{z}{nm}.pdf"); plt.close()
 y=pd.read_csv(ROOT+"/results/case_study_year.csv"); P=lambda s:np.array(s.strip("[]").split(),float)
 y["pen"]=[-np.log(P(x)).sum() for x in y.x]; h=y[y.design=="hist"].groupby("borough").pen.first(); o=y[y.design=="opt"].copy(); o["pd"]=100*(o.pen/o.borough.map(h)-1)
 g=o.groupby("borough")[["pd","cost"]].mean()
@@ -28,16 +29,17 @@ plt.rcParams["font.size"]=11
 d=pd.DataFrame([json.loads(l) for l in open(ROOT+"/results/benchmark.jsonl")]).drop_duplicates(["borough","window","profile"],keep="last"); assert len(d)==168
 PRO=["BAL","HARD","COV","REL","TAIL+","TIGHT+"]; W=["wkday_night","wkday_peak","D1_full","D2_full","D3_full","3Days","Week"]; WN=["night","peak","D1","D2","D3","3days","week"]; BO=["BRONX","BROOKLYN","MANHATTAN","QUEENS"]
 d["cok"]=(d.C_status=="optimal")&(d.C_time<=3600); d["tc"]=np.where(d.cok,d.C_time,3600.); d["dev"]=100*(d.C_ub-d.B_ub)/d.C_ub; f=d[d.S_status!="infeasible"]
-def two(col,keys,labs,name):
-    fig,ax=plt.subplots(figsize=(4.3,3.3)); h=[]
+def two(f,col,keys,labs,name,size=(4.3,3.3)):
+    fig,ax=plt.subplots(figsize=size); h=[]
     for j,(c,k) in enumerate((("tc","#d3d3d3"),("B_time","white"))):
         p=ax.boxplot([f[f[col]==v][c] for v in keys],positions=np.arange(len(keys))+(-.19 if j==0 else .19),widths=.32,patch_artist=True,flierprops=dict(marker="o",ms=3,mfc="none",mec="#777"),medianprops=dict(color="tab:orange",lw=1.6))
         for b in p["boxes"]: b.set_facecolor(k)
         h.append(p["boxes"][0])
     ax.set_yscale("log"); ax.set_xticks(range(len(keys)),labs,fontsize=10); ax.set_ylabel("Computing time (seconds)"); ax.set_ylim(.008,1.2e5)
     ax.legend(h,["Compact","Decomposition"],loc="upper center",ncol=2,fontsize=10,frameon=False); fig.tight_layout(); fig.savefig(f"{OUT}/{name}.pdf"); plt.close()
-two("profile",PRO,PRO,"boxplot_time_by_profile_all")
-sz=[round(d[d.window==w].drop_duplicates("borough").n.mean()) for w in W]; two("window",W,[f"{a}\n({n})" for a,n in zip(WN,sz)],"scalability_boxplot_all")
+two(f,"profile",PRO,PRO,"boxplot_time_by_profile_all")
+for b in BO: two(f[f.borough==b],"profile",PRO,PRO,f"boxplot_time_by_profile_{b.lower()}",(5.2,3.1))
+sz=[round(d[d.window==w].drop_duplicates("borough").n.mean()) for w in W]; two(f,"window",W,[f"{a}\n({n})" for a,n in zip(WN,sz)],"scalability_boxplot_all")
 for col,keys,labs,nm in (("borough",BO,[b.title() for b in BO],"borough"),("profile",PRO,PRO,"profile"),("window",W,WN,"scenario")):
     fig,ax=plt.subplots(figsize=(2.95,2.9)); ax.axhline(0,color="#bbb",lw=.8)
     p=ax.boxplot([f[f[col]==v].dev for v in keys],patch_artist=True,widths=.6,flierprops=dict(marker="o",ms=3.5,mfc="none",mec="#555"),medianprops=dict(color="k"))
