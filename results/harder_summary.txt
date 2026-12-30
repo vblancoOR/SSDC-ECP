@@ -1,0 +1,25 @@
+decomposition: 672 of 672 instances | compact formulation: 144 of 144
+compact so far: {'optimal': 140, 'limit': 4} | hours: 10.68
+
+Decomposition, by conflict window (minutes)
+         instances  solved  max_conflicts  median_time  max_time  max_iterations
+minutes                                                                         
+1              168     168             73        0.102     1.711             223
+5              168     168            397        0.127     2.097             214
+15             168     168           1191        0.133     2.484             216
+60             168     168           4811        0.193     2.641             123
+Largest violation of a constraint: 5.274730652260473e-11
+
+Both methods, conflicts within [15] minutes, by scenario
+             instances       n  compact_solved  compact_median  decomposition_solved  decomposition_median  decomposition_max
+window                                                                                                                       
+3Days               24  570.25              20          472.42                    24                  0.29               0.42
+D1_full             24  259.00              24           56.62                    24                  0.16               0.24
+D2_full             24  248.50              24           54.61                    24                  0.12               0.18
+D3_full             24  272.50              24           56.78                    24                  0.13               0.22
+wkday_night         24  100.25              24            5.31                    24                  0.05               0.10
+wkday_peak          24  166.75              24           17.79                    24                  0.08               0.16
+Median ratio of times (solved by both): 409.7
+Unsolved by the compact formulation: 4 average gap (%): 8.5 without solution: 0
+Instances where the bounds of the two methods contradict each other (must be 0): 0
+Instances with errors or infeasible (must be 0): 0

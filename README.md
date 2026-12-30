@@ -25,6 +25,7 @@ The online supplement of the paper, with the performance profiles and boxplots b
 - `hetero.py`: compact formulation (Mosek), decomposition with optimality cuts (master problems with Gurobi or HiGHS, subproblems with Mosek).
 - `run_benchmark.py`: 168 instances (4 boroughs × 7 windows × 6 profiles) with the compact formulation, the decomposition and the reference value.
 - `run_gurobi.py`: decomposition with Gurobi master problems and Mosek subproblems, and reference values with Mosek. It merges its results with those of the compact formulation into `results/benchmark.jsonl`.
+- `harder_instances.py`, `harder_summary.py`: test with different confidence levels and more conflicts, and its summary.
 - `make_boxplots_table.py`, `make_figures.py`: table of results by instance, summary and first version of the figures.
 - `make_paper_figures.py`: final figures of the results in the paper and all the figures of the supplement.
 - `case_study_year.py`: full-year case study (historical benchmark, optimized design and budget-matched baselines).
@@ -32,7 +33,7 @@ The online supplement of the paper, with the performance profiles and boxplots b
 - `held_out_test.py`: test of the guarantees on held-out calls with the response time until the arrival of the ambulance.
 - `held_out_test_bounds.py`: the same test with and without the CVaR constraint, for the bounds $C_r\le 1$ and $C_r\le\Lambda_r/\mu_r$ on the probability of waiting.
 
-Two incidents are in conflict if they occur in the same dispatch area within one minute of each other.
+Two incidents are in conflict if they occur in the same dispatch area within one minute of each other. The test with more conflicts also uses 5, 15 and 60 minutes.
 
 ## Requirements
 
@@ -52,10 +53,11 @@ From this folder:
 ./run.sh decomposition  # decomposition and reference values, 168 instances (a few minutes)
 ./run.sh case_study     # results/case_study_year.csv, coverage_cost.csv and kappa_sensitivity.csv
 ./run.sh held_out       # results/held_out_test.csv and results/held_out_test_bounds.csv
+./run.sh harder         # different confidence levels and more conflicts (decomposition in minutes, compact formulation in about 11 hours)
 ./run.sh figures        # figures, table and summary from results/, written to output/
 ```
 
-The benchmark and the decomposition are resumable: if a run stops, the same command continues with the missing instances. The time limit counts computing time only, so a sleep of the computer does not affect the results.
+The benchmark, the decomposition and the test with more conflicts are resumable: if a run stops, the same command continues with the missing instances. The time limit counts computing time only, so a sleep of the computer does not affect the results.
 
 ### Settings of the reported runs
 
@@ -69,6 +71,7 @@ Mac Studio with Apple M1 Max (10 cores) and 64 GB RAM, one instance at a time, d
 - `results/case_study_year.csv`: one line per borough, profile and design. `cost` is the change in cost and `cong` the change in the mean utilization, both in % with respect to the historical benchmark, `soj` is the expected time in the system in minutes, and `sla` and `tail` say whether the SLAs and the CVaR constraint are active in the optimized design.
 - `results/coverage_cost.csv` and `results/kappa_sensitivity.csv`: cost, expected time in the system (`soj`) and mean utilization (`util`) by coverage level $\beta$, and for the designs of the case study with other values of $\kappa$.
 - `results/held_out_test_bounds.csv`: one line per borough, profile and use of the CVaR constraint (`cvar`), for the bounds $C_r\le 1$ (`one_*`) and $C_r\le\Lambda_r/\mu_r$ (`rho_*`): number of ambulances before and after rounding up (`fleet`, `ambulances`), CVaR observed in the calls of 2025 (`cvar_obs`, in minutes), whether the SLAs and the CVaR bound `Gamma` hold in these calls (`sla_ok`, `cvar_ok`, also for the designs without the CVaR constraint), largest proportion of late calls in a ZIP code (`max_violation`) and mean wait in minutes (`mean_wait`). `exact_ambulances` is the smallest fleet given by the exact M/M/m formula.
+- `results/harder_decomposition.jsonl` and `results/harder_compact.jsonl`: test with different confidence levels and more conflicts, one line per instance, for the decomposition (`G_*`) and the compact formulation (`C_*`). `minutes` is the time within which two incidents of the same area conflict, `edges` the number of conflicts, `compatible` the size of the largest conflict-free subset, `k` the number of incidents to protect, `viol` the largest violation of a constraint by the solution of the decomposition, and `load` the load of the computer at the start. `results/harder_comparison.csv` has both methods in the 144 common instances, and `results/harder_summary.txt` the summary. Other processes were running on the computer during this test.
 
 In the benchmark files, for each method: `status` (optimal within 1%, limit or infeasible), `time` (seconds), `ub` (best objective value), `lb` (lower bound) and, for the decomposition, `it` (iterations) and `tM` (time in the master problems). One instance (Bronx, peak, BAL) is infeasible.
 
